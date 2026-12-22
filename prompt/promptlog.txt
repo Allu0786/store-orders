@@ -1,0 +1,13 @@
+//so first prompt i used for entering columns in each tables.
+1.I Creates Model and migration file in laravel for Orders,Customer,Products,OrderItem
+this bring default Id,timestamp 
+
+so I need 
+1.Products: name, unique code, price per unit, tax percentage, stock on hand.
+2.Customers: name, email (unique).
+3.Orders: one customer, one or more product lines (product + quantity), computed subtotal, tax and grand total.
+
+this set of columns for each table for migration files
+
+//for seeding the values for Product,Customer module 
+2.So,First of all its not need to create CRUD module for Customer,Product module so can you bring out the seeder version for these module with dummy datas  so i will feed dummy datas into the tables using factories/Seeders

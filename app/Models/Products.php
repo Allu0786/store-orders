@@ -23,7 +23,7 @@ class Products extends Model
         'stock_on_hand' => 'integer',
     ];
 
-    public function orderItems(): HasMany
+    public function ordersItems(): HasMany
     {
         return $this->hasMany(OrdersItems::class);
     }

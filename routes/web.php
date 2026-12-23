@@ -2,14 +2,19 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Models\Customers;
+use App\Models\Products;
+
+
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/order', function () {
-    return view('order');
-})->name('order.index');
+Route::get('/order', fn () => view('order', [
+    'customers' => Customers::orderBy('name')->get(['id', 'name', 'email']),
+    'products'  => Products::orderBy('name')->get(),
+]))->name('Order.index');
 
 Route::get('/orderReport', function () {
-    return view('orderReport');
-})->name('orderReport.index');
+    return view('OrderReport');
+})->name('OrderReport.index');

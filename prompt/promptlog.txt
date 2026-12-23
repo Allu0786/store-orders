@@ -11,3 +11,67 @@ this set of columns for each table for migration files
 
 //for seeding the values for Product,Customer module 
 2.So,First of all its not need to create CRUD module for Customer,Product module so can you bring out the seeder version for these module with dummy datas  so i will feed dummy datas into the tables using factories/Seeders
+
+//Next I set backend connection and frontend now we need to start order page and report 
+
+3.So Now Products and Customer sample data seeded so I already done the route process in web.php and created order and orderReport blade files.
+
+so now we need to do front end design and backend features for this files now  we start order page first 
+
+API endpoint to create an order: accepts customer email/name and a list of {product_id, quantity}; validates stock
+availability, computes totals including tax, deducts stock, and returns the created order.
+
+we need this functionalities and with this included order creation that simulates sending an order-confirmation email (a log entry or fake mailer is
+fine — no real SMTP needed).
+
+//it gives some frontends code and backend request there is some issues that and all solve out 
+
+4.Its all set from front end we got some issues that and all solved out ,
+now customer dropdown 
+  <div class="row g-3 mb-3">
+            <div class="col-md-6">
+                <label class="form-label" for="name">Customer name</label>
+                <input id="name" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="email">Customer email</label>
+                <input id="email" type="email" class="form-control" required>
+            </div>
+        </div>
+
+it need to retrieve data from customer tables once select respective email auto fetch next to the input and customer id only need to pass becuase i developed storeRequest backend to receive ID only 
+
+and need to add per quantity price and total (quantiy*price) in dynamic product module
+  <div class="col-7"><select class="form-select" required><option value="">Select product</option></select></div>
+        <div class="col-3"><input type="number" class="form-control" min="1" value="1" required></div>
+
+
+for improvising some things i added one prompt to solve it out.
+
+
+//we got some updates in the front and some case sencistinve mismatches so that also we need to solve
+5.There is some issues which is happening based on case sensitive so my tables products,orders,customers,order_items
+and my model Orders,Customer,Products, so now I sorted some issues and order page showing but 
+2 issues
+1.product dynamic row is not coming
+2.Add product button is not working 
+3.customer name dropdown coming but mail is not fetch based on selecting the customer.
+
+so shall we resolve this kind of problems
+
+6.Cannot declare class App\Services\OrderService, because the name is already in use
+i solved some issues while placing the order but here services calling happening in two places in order in model folder and OrderService in  service so is already use coming is we need to remove in one place?
+
+
+//there is not cast sensitive issue and crack it out and dave the orders.
+7.Now I sorted out all problem in Creating Orders with help of log files most that spelling of Orders,Products,Customers 'S' we missing out now order creating but i need some extra features 
+
+1.we need to add one input customer paid and balance what about we need to give for eg:if they order total is 380 and customer gave 400 ,remaining 20 need to show as next to that input like text enough 
+2.and if any product is < 10 that means considered as low stock that need to show in a box nearly to the order creating page - API endpoint returning products below a configurable low-stock threshold. 
+3.And need to replace place order things - generate Bill - it need to save and show bill on the page.
+
+8.So small issues low stock not showed but resolve it and line total including tax need to come that also fixed and paid amount not stored in backend is solved now we facing issues in email part
+order and all saving in their respective tables but 
+local.ERROR: Attempt to read property "email" on null 
+and this is laravel log showing error
+Could not confirm the order. Check whether it was saved before retrying. and this is an error showing the top of the input box

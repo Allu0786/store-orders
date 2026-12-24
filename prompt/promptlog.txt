@@ -117,3 +117,6 @@ and still error is coming while we running the test
 and web.php run welcome page so I written to Order page i.e means Create page so that top add Order history buttona and Report we developed add Reset,Back button so align and communicate with two pages.
 
 16.I created my own Readme file in VS code with help of terminal command I run so far and is any content we need to highligh in readme.
+
+17.Paid and balance amount storing in table as of now is storing paid only so my plan 
+balance only show in while order since paid amount must be greater then grand total so store paid amount as like grand total with round off like (eg :67.57 paid:68,roundoff:+0.43) i remove balance in order report table and bill js page and need to add round off value in bill can you provide the round off value in bill and OrderService paid amount stroing area

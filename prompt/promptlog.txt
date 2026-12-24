@@ -75,3 +75,45 @@ order and all saving in their respective tables but
 local.ERROR: Attempt to read property "email" on null 
 and this is laravel log showing error
 Could not confirm the order. Check whether it was saved before retrying. and this is an error showing the top of the input box
+
+
+9.we need to add features 
+<div class="col-2">
+        <input type="number" class="form-control qty" min="1" value="1" required>
+    </div>
+
+    <div class="col-2">
+        <input type="number" class="form-control available_qty" value="0" readonly>
+    </div>
+i added one available quantity input and I fetch the value of stock on hand also
+ now we need to add 
+1.restriction quantity that we should not increase the number which is in available quantity for eg:
+1 is in quantity 5 is in available quantity so we should not increase the value greater than 5.
+2.show product in product dropdown input which has stcok on hand > 0
+
+10.API endpoint to fetch a customer's order history by email. 
+so we need to add on another report page like ,I already have OrderReport one view page with some basics tables structure we have to full fill that /OrderReport page to fetch all customer Orders by email.
+
+11.Report page is done and is working there is some issues is there i sorted but i need
+1.Before search of email show all orders and include print button in last column and we see print out exisitng orders.
+2.in Order.blade showbill function need some features it need to show in print window and once printed or close retunr to order page for new order purpose so all cache need to refresh .
+
+12.So all looks fine now and i need two fearures alone one is in OrderReport and in Create Order Page
+1.Order Report simple need input need to change as select dropdown customer email like order page and back (back to order page)& reset(reset the search)
+2.For fake email send to the customer email we need a log success message to achieve this functionalities 
+ Dispatch a queued job on order creation that simulates sending an order-confirmation email (a log entry or fake mailer is fine — no real SMTP needed).  
+
+
+ 13.that select dropdown in report page is solved it has some issues using order page customer dropdown sort out now problem SendOrderconfirmation we put try and catch right it storing laraval log like
+local.ERROR: Class "App\Services\SendOrderConfirmation" not found {"exception":"[object] (Error(code: 0): Class \"App\\Services\\SendOrderConfirmation\" not found at D:/store-orders/app/Services/OrderService.php:70)
+[stacktrace]
+but in OrderService we decide create jobs folder but why this error coming can we figure it out.
+
+14.So i got SendOrderConfirmation Running and done two times while running the queue:work command so we dont eh mail confirmation fake mail things i think so?
+ and in front end of Create order i added the features that quantity we can't able to enter greater than stock on hand that is done in frontend side using alert window but needed PHPTest code to run in the terminal & see 
+
+ 15.So i changed to MySQL connection becuase I used Mysql only instaed sqllite
+and still error is coming while we running the test 
+and web.php run welcome page so I written to Order page i.e means Create page so that top add Order history buttona and Report we developed add Reset,Back button so align and communicate with two pages.
+
+16.I created my own Readme file in VS code with help of terminal command I run so far and is any content we need to highligh in readme.

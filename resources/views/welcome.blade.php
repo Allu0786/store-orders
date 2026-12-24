@@ -19,19 +19,6 @@
     </head>
   <body class="bg-[#FDFDFC] text-gray-900 flex flex-col items-center justify-center min-h-screen p-6 text-center">
     
- <h1 class="text-7xl sm:text-8xl lg:text-9xl font-black tracking-tighter leading-none text-black-900 text-center">
-        ABC Store
-    </h1>
-
-    <div class="mt-8 flex flex-col sm:flex-row gap-4">
-        <a href="{{ route('Order.index') }}" class="px-6 py-3 rounded-lg bg-white text-gray-900 font-semibold border border-gray-300 hover:bg-gray-100 transition">
-            Order Now
-        </a>
-        
-        <a href="{{ route('OrderReport.index') }}" class="px-6 py-3 rounded-lg bg-white text-gray-900 font-semibold border border-gray-300 hover:bg-gray-100 transition">
-            Order History
-        </a>
-    </div>
 
 </body>
 </html>

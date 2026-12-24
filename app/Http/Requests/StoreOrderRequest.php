@@ -15,7 +15,7 @@ class StoreOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'customer_id' => 'required|exists:customers,id',
+            'customers_id' => 'required|exists:customers,id',
 
             'items' => 'required|array|min:1',
 

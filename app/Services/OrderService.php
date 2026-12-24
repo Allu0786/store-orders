@@ -1,13 +1,14 @@
 <?php
 
+
 namespace App\Services;
 
-use App\Mail\OrderConfirmation;
 use App\Models\Customers;
 use App\Models\Orders;
 use App\Models\Products;
+use App\Jobs\SendOrderConfirmation;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Throwable;
 
@@ -40,7 +41,7 @@ class OrderService
                 throw ValidationException::withMessages(['items' => $errors]);
             }
 
-           $customer = Customers::findOrFail($data['customer_id']);
+           $customer = Customers::findOrFail($data['customers_id']);
 
             $order = $customer->orders()->create();
 
@@ -51,14 +52,15 @@ class OrderService
 
             $order->recalculateTotals();
             
-            if (round((float) $data['paid_amount'], 2) < round((float) $order->grand_total, 2)) {
-                 throw ValidationException::withMessages([
-                        'paid_amount' => "Paid amount is less than the total of {$order->grand_total}.",
-                    ]);
-                }
+           $grandTotal = round((float) $order->grand_total);
 
-                
-            $order->paid_amount = $data['paid_amount'];
+            if (round((float) $data['paid_amount'], 2) < $grandTotal) {
+                throw ValidationException::withMessages([
+                    'paid_amount' => "Paid amount is less than the rounded total of {$grandTotal}.",
+                ]);
+            }
+
+            $order->paid_amount = $grandTotal;
             $order->save();
 
             return $order;
@@ -66,14 +68,14 @@ class OrderService
 
        $order->load('customer', 'items.product');
 
-        // Send email only if customer relationship exists
-        try {
-            if ($order->customer && $order->customer->email) {
-                Mail::to($order->customer->email)
-                    ->send(new OrderConfirmation($order));
-            }
+     try {
+            SendOrderConfirmation::dispatch($order);
+
+            Log::info('Order confirmation job dispatched', [
+                'order_id' => $order->id,
+            ]);
         } catch (Throwable $e) {
-            report($e);
+            Log::error('Order job dispatch failed: ' . $e->getMessage());
         }
 
         return $order;

@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Orders extends Model
 {
     // Totals are not fillable, so request input cannot set them
-    protected $fillable = ['customer_id','paid_amount'];
+    protected $fillable = ['customers_id','paid_amount'];
 
     protected $casts = [
         'subtotal' => 'decimal:2',

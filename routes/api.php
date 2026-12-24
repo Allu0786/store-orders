@@ -17,3 +17,5 @@ Route::get('/order', fn () => view('order', [
 ]));
 
 Route::get('/products/low-stock', [ProductController::class, 'lowStock']);
+
+Route::get('/orders/history', [OrderController::class, 'history']);

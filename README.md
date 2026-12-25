@@ -1,99 +1,121 @@
-# store-orders
-Store Billing
+***store-orders
 
-# Git Repository 
+Store billing application built with Laravel and MySQL.
 
-Create empty repository and clone it VS code "store-orders"
+Features
+1.Create an order by selecting a customer and one or more products
+2.Customer email, price and available quantity are filled in automatically
+3.Subtotal, tax and grand total are calculated on screen
+4.Shows the balance to return, or the amount still short, based on the amount paid
+5.Generate and print a bill
+6.Order history with a customer email filter
+7.Low-stock panel for products with a quantity below 10
+8.Order confirmation job (simulated email written to the Laravel log)
+9.Project Creation
+10.Create an empty repository named store-orders and clone it in VS Code.
+11.Create the Laravel project using Composer:
 
+bash or I use command prompt
 
-# Composer Store-orders
+1.composer create-project laravel/laravel store-orders-temp
+2.Copy the generated files into the cloned repository.
+3.Commit the initial files.
+4.Create the models and migrations:
 
-1.Using composer I created this project 
+bash / command prompt
+1.php artisan make:model Products -m
+2.php artisan make:model Customers -m
+3.php artisan make:model Orders -m
+4.php artisan make:model OrdersItem -m
+5.Set the database details in the .env file, then create the tables:
 
-composer create-project laravel/laravel store-orders-temp
+bash / commnd prompt
 
-2.Once done ,copy the files and paste  in the empty reposioty which we cloned 
+1.php artisan migrate
+2.Running the Project
 
-3.And commit the Initial generated files.
+After cloning the repository:
 
-4.And In command prompt 
+bash / commnd prompt
+1.composer install
+2.copy .env.example .env
+3.php artisan key:generate
 
-*****php artisan make:model Products -m
+Set your MySQL database details in .env, then run:
 
-*****php artisan make:model Customers -m
+bash / commnd prompt
+1.php artisan migrate:fresh
+2.php artisan db:seed
+3.php artisan serve
 
-*****php artisan make:model Orders -m
+Open http://127.0.0.1:8000 in the browser.
 
-*****php artisan make:model OrdersItem -m
+Note: migrate:fresh drops all tables and deletes existing data.
 
-5.And run php artisan migrate and tables created based on my .env db name
+# Seeders and Factories
 
+Seeders and factories were created for customers and products to provide sample data for the order page.
 
-# Seeder and Factories
+bash / commnd prompt
+1.php artisan db:seed
+2,Front End
 
-***php artisan migrate:fresh
+# The front end was created with the help of the Claude AI assistant.
 
-***php artisan db:seed
+The welcome page has Order Now and Order History buttons.
+Create Order page: submitting with Generate Bill saves the order and opens the print dialog.
+Order History page: shows all orders by default and can be filtered by customer email.
+Search applies the filter.
+Reset clears the filter.
+Back returns to the Create Order page.
+Print (last column) prints the bill for that order.
+Low Stock
 
-1.And Our scope to create order page so in customer,product created seeder and factory files
+# The threshold is set to 10 in config/shop.php. Any product with a quantity below 10 is listed in the Low Stock panel.
 
-2.Once done and run php artisan db:seed to seed sample values
+# API Routes
 
-3.Welcome page change to Show page of Order Now and order history button.
+# API support was installed with:
 
+bash / commnd prompt
+1.php artisan install:api
+Method	URL        	                            Purpose
+GET	    /	                                Welcome page
+GET	    /order	                            Create Order page
+GET	    /orderReport	                    Order History page
+POST	/api/orders	                        Place an order
+GET	    /api/orders/history?email=	        All orders, or orders for one email
+GET	    /api/products/low-stock?threshold=	Low-stock products
+Order Confirmation (Simulated Email)
 
-# Creating a front end page of Order
+# A job sends a simulated order confirmation, which is written to storage/logs/laravel.log.
 
-1.Create a front end order page with the help of claude AI assitant 
+# The job was created with:
 
-2.And it stores value in orders tables while submit the order
+bash / commnd prompt
 
-3.And calling the low-stock using stop php page which we configured as 10 Quantity.
+1.php artisan make:job SendOrderConfirmation
 
-# Order Report by using Customer Email
+To process queued jobs, run this in a separate terminal:
 
+bash / commnd prompt
+php artisan queue:work
+Testing
 
-1.Using Claude OrderReport was done by email filtering part and initail all datas will come 
+The test was generated with Claude's help. It originally used SQLite, and I changed it to MySQL.
 
-2.Add Reset for refresh the things and back button goback Order page
+The test file was created with:
 
-3.Print button in last column to print the bill
-
-
-# api calling 
-
-****php artisan install:api
-
-Method	        URL	                                        Purpose
-GET   	         /	                                      Create order
-GET	          /OrderReport	                              Order history
-POST	      /api/orders	                              Place an order
-GET	          /api/orders/history?email=	              Orders, all or by email
-GET	          /api/products/low-stock?threshold=	      Low-stock products
-
-
-Create Order inital  '/' ,/api/Orders
-
-OrderReprt by using customer email we fetch all datas of order that respective customer ordered. '/api/orders/history?email='
-
-shop.php create in config file and using thershold value (i given 10) less 10 quantity of any product is in low stock 
-
-
-# Order Fake Mail and PHP Test
-
-1.Fake Mail confirmation page created in jobs and using OrderService we add the confirmation in laravel log.
-
-****php artisan make:job SendOrderConfirmation
-
-***php artisan queue:work
-
-2.PHP test using claude we get using Sqllite but i changed to Mysql and run the test case
-
+bash / commnd prompt
 php artisan make:test OrderStockTest
-***php artisan  test
 
-# ui
+Run the tests with:
 
-1.Adjust UI and initial page to open Create order and Order history Button and align the page
+bash / commnd prompt
+php artisan test
 
-2.OrderReport add some alignments
+Note: Use a separate MySQL database for testing, because tests can erase existing data.
+
+# UI Improvements
+Added Create Order and Order History buttons to the opening page and aligned the layout.
+Improved the alignment of the Order History page.
